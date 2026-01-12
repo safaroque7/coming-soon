@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Coming Soon | Online News Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Serif Bengali', serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .coming-soon-wrapper {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo img {
+            max-width: 160px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .time-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 15px 5px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .time-box small {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .launch-date {
+            font-size: 15px;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .time-box span {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="coming-soon-wrapper">
+
+        <!-- Logo -->
+        <div class="logo">
+            <img src="main-logo.png" alt="News Portal Logo">
+        </div>
+
+        <!-- Heading -->
+        <h1>শীঘ্রই আসছে</h1>
+        <p class="subtitle">নির্ভরযোগ্য সংবাদে নতুন দিগন্ত</p>
+
+        <!-- Countdown -->
+        <div class="countdown">
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>দিন</small>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>ঘণ্টা</small>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>মিনিট</small>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>সেকেন্ড</small>
+            </div>
+        </div>
+
+        <!-- Launch Date -->
+        <div class="launch-date">
+            লাইভ হবে: <strong>২০ ফেব্রুয়ারি ২০২6</strong>
+        </div>
+
+        <footer>
+            © ২০২6 | সর্বস্বত্ব সংরক্ষিত
+        </footer>
+
+    </div>
+
+    <script>
+        // 🔴 এখানে লাইভ হওয়ার তারিখ সেট করুন
+        const launchDate = new Date("January 15, 2026 00:00:00").getTime();
+
+        const timer = setInterval(function () {
+
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.querySelector(".countdown").innerHTML = "<h3>আমরা লাইভ!</h3>";
+            }
+
+        }, 1000);
+    </script>
+
+</body>
+
+</html>
